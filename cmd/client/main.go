@@ -38,6 +38,9 @@ func main() {
 			resp.Body.Close()
 			<-outputRecieved
 		}
+		if err := inputScanner.Err(); err != nil && err != io.EOF {
+			fmt.Printf("\n[Stream Error: %v]\n", err)
+		}
 	}
 }
 
